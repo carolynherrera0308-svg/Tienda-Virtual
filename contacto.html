@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRHS Technology - Finalizar Compra y Contacto</title>
+    <link rel="icon" type="image/png" href="imagenes/logo.png">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<!-- BARRA SUPERIOR INFORMATIVA -->
+<div class="top-bar">
+    <div class="top-bar-info">
+        <span>🇵🇦 Envíos a todo Panamá</span>
+        <span>💳 Aceptamos Yappy, Banco General, Banistmo, BAC, Visa y Mastercard</span>
+    </div>
+    <div>
+        <span class="top-bar-badge">Checkout Oficial Simulado</span>
+    </div>
+</div>
+
+<!-- ENCABEZADO -->
+<header>
+    <div class="logo">
+        <a href="index.html">
+            <img src="imagenes/logo-crhs.png" alt="CRHS Technology Logo" class="logo-img">
+        </a>
+    </div>
+    <button class="menu-hamburguesa" id="btnMenu" onclick="toggleMenu()" aria-label="Abrir menú de navegación">
+        ☰
+    </button>
+    <nav id="menuNav">
+        <a href="index.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="favoritos.html" class="nav-favoritos">
+            Favoritos ❤️ <span id="contadorFavoritos">0</span>
+        </a>
+        <a href="carrito.html" class="nav-carrito">
+            Carrito 🛒 <span id="contadorCarrito">0</span>
+        </a>
+        <a href="contacto.html" class="activo">Contacto</a>
+    </nav>
+</header>
+
+<!-- CONTENEDOR PRINCIPAL -->
+<main class="contenedor">
+    <div class="breadcrumb">
+        <a href="index.html">Inicio</a> / <a href="carrito.html">Mi Carrito</a> / <span>Finalizar Compra</span>
+    </div>
+
+    <div class="seccion-header" style="text-align: left;">
+        <h1>Formulario de Compra y Contacto</h1>
+        <p>Completa tus datos personales, de entrega y selecciona tu banco o método de pago con su logotipo oficial.</p>
+    </div>
+
+    <div class="checkout-grid">
+        <!-- FORMULARIO DE COMPRA -->
+        <div>
+            <form id="formularioCompra">
+                
+                <!-- 1. DATOS PERSONALES -->
+                <div class="fieldset-grupo">
+                    <div class="fieldset-titulo">
+                        <span>👤</span> Datos del Cliente
+                    </div>
+                    <div class="form-row">
+                        <div>
+                            <label for="nombre">Nombre completo *</label>
+                            <input
+                                type="text"
+                                id="nombre"
+                                required
+                                placeholder="Ej. Carolyn Herrera"
+                            >
+                        </div>
+                        <div>
+                            <label for="cedula">Cédula / Documento de identidad *</label>
+                            <input
+                                type="text"
+                                id="cedula"
+                                required
+                                placeholder="Ej. 8-123-456"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div>
+                            <label for="correo">Correo electrónico *</label>
+                            <input
+                                type="email"
+                                id="correo"
+                                required
+                                placeholder="ejemplo@correo.com"
+                            >
+                        </div>
+                        <div>
+                            <label for="telefono">Teléfono / Celular (WhatsApp) *</label>
+                            <input
+                                type="tel"
+                                id="telefono"
+                                required
+                                placeholder="Ej. 6548-2658"
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. DATOS DE ENTREGA -->
+                <div class="fieldset-grupo">
+                    <div class="fieldset-titulo">
+                        <span>📍</span> Dirección y Entrega
+                    </div>
+                    <label for="direccion">Dirección exacta de entrega (Provincia / Distrito / Calle) *</label>
+                    <textarea
+                        id="direccion"
+                        rows="3"
+                        required
+                        placeholder="Ej. Ciudad de Panamá, Vista Alegre, Westland Mall, Pasillo 6, Edificio Torres del Sol, Apto 4B"
+                    ></textarea>
+
+                    <label for="entrega">Método de entrega *</label>
+                    <select id="entrega" required>
+                        <option value="Envío a domicilio (Gratis)">Envío a domicilio en Panamá (Gratis - Promoción Semestral)</option>
+                        <option value="Retiro en sucursal principal">Retiro en sucursal CRHS Technology (Vista Alegre, Westland Mall, Pasillo 6)</option>
+                    </select>
+                </div>
+
+                <!-- 3. MÉTODO DE PAGO SIMULADO CON LOGOS POR BANCO -->
+                <div class="fieldset-grupo">
+                    <div class="fieldset-titulo">
+                        <span>💳</span> Método de Pago y Banco (Selecciona tu banco)
+                    </div>
+
+                    <div class="bancos-selector-grid">
+                        <button type="button" class="banco-opcion-card" data-metodo="Yappy - Banco General" onclick="seleccionarMetodoPagoBanco('Yappy - Banco General')">
+                            <svg viewBox="0 0 120 36" width="96" height="29"><rect width="120" height="36" rx="8" fill="#0055a5"/><circle cx="20" cy="18" r="10" fill="#ff7a00"/><path d="M16 14 L20 20 L24 14 M20 20 L20 24" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/><text x="36" y="23" font-family="Segoe UI, sans-serif" font-weight="800" font-size="14" fill="#ffffff">Yappy</text></svg>
+                            <span>Yappy Panamá</span>
+                        </button>
+
+                        <button type="button" class="banco-opcion-card" data-metodo="Banco General (ACH)" onclick="seleccionarMetodoPagoBanco('Banco General (ACH)')">
+                            <svg viewBox="0 0 130 36" width="104" height="29"><rect width="130" height="36" rx="8" fill="#004b93"/><rect x="8" y="8" width="20" height="20" rx="4" fill="#ff7a00"/><text x="12" y="22" font-family="Segoe UI, sans-serif" font-weight="900" font-size="11" fill="#fff">BG</text><text x="34" y="22" font-family="Segoe UI, sans-serif" font-weight="700" font-size="11" fill="#ffffff">Banco General</text></svg>
+                            <span>Banco General</span>
+                        </button>
+
+                        <button type="button" class="banco-opcion-card" data-metodo="Banistmo" onclick="seleccionarMetodoPagoBanco('Banistmo')">
+                            <svg viewBox="0 0 120 36" width="96" height="29"><rect width="120" height="36" rx="8" fill="#c8102e"/><circle cx="18" cy="18" r="8" fill="#ffd100"/><path d="M13 21 Q18 12 23 21" stroke="#c8102e" stroke-width="2.2" fill="none"/><text x="32" y="23" font-family="Segoe UI, sans-serif" font-weight="800" font-size="13" fill="#ffffff">Banistmo</text></svg>
+                            <span>Banistmo</span>
+                        </button>
+
+                        <button type="button" class="banco-opcion-card" data-metodo="BAC Credomatic" onclick="seleccionarMetodoPagoBanco('BAC Credomatic')">
+                            <svg viewBox="0 0 126 36" width="102" height="29"><rect width="126" height="36" rx="8" fill="#b91c1c"/><polygon points="18,8 28,26 8,26" fill="#ffffff"/><text x="34" y="23" font-family="Segoe UI, sans-serif" font-weight="800" font-size="12" fill="#ffffff">BAC Credomatic</text></svg>
+                            <span>BAC Credomatic</span>
+                        </button>
+
+                        <button type="button" class="banco-opcion-card" data-metodo="Tarjeta Visa" onclick="seleccionarMetodoPagoBanco('Tarjeta Visa')">
+                            <svg viewBox="0 0 110 36" width="90" height="29"><rect width="110" height="36" rx="8" fill="#1a1f71"/><rect x="0" y="28" width="110" height="8" rx="2" fill="#f7b600"/><text x="55" y="22" text-anchor="middle" font-family="Segoe UI, sans-serif" font-style="italic" font-weight="900" font-size="16" fill="#ffffff">VISA</text></svg>
+                            <span>Tarjeta Visa</span>
+                        </button>
+
+                        <button type="button" class="banco-opcion-card" data-metodo="Tarjeta Mastercard" onclick="seleccionarMetodoPagoBanco('Tarjeta Mastercard')">
+                            <svg viewBox="0 0 124 36" width="100" height="29"><rect width="124" height="36" rx="8" fill="#1e293b"/><circle cx="20" cy="18" r="9" fill="#eb001b"/><circle cx="30" cy="18" r="9" fill="#f79e1b" fill-opacity="0.88"/><text x="45" y="22" font-family="Segoe UI, sans-serif" font-weight="700" font-size="11.5" fill="#ffffff">Mastercard</text></svg>
+                            <span>Mastercard</span>
+                        </button>
+
+                        <button type="button" class="banco-opcion-card" data-metodo="Pago contra entrega" onclick="seleccionarMetodoPagoBanco('Pago contra entrega')">
+                            <svg viewBox="0 0 124 36" width="100" height="29"><rect width="124" height="36" rx="8" fill="#047857"/><rect x="8" y="10" width="22" height="16" rx="3" fill="#a7f3d0"/><circle cx="19" cy="18" r="4" fill="#047857"/><text x="36" y="22" font-family="Segoe UI, sans-serif" font-weight="700" font-size="11.5" fill="#ffffff">Efectivo</text></svg>
+                            <span>Contra Entrega</span>
+                        </button>
+                    </div>
+
+                    <label for="metodo">O selecciona en la lista desplegable *</label>
+                    <select id="metodo" required>
+                        <option value="">-- Seleccione banco o método de pago --</option>
+                        <option value="Yappy - Banco General">Yappy - Banco General (Banca Móvil)</option>
+                        <option value="Banco General (ACH)">Transferencia Banco General (ACH)</option>
+                        <option value="Banistmo">Transferencia Banistmo</option>
+                        <option value="BAC Credomatic">BAC Credomatic</option>
+                        <option value="Tarjeta Visa">Tarjeta de Crédito / Débito Visa</option>
+                        <option value="Tarjeta Mastercard">Tarjeta de Crédito / Débito Mastercard</option>
+                        <option value="Pago contra entrega">Pago contra entrega en efectivo</option>
+                    </select>
+
+                    <div id="bancoLogoPreview" class="banco-preview-box">
+                        <span style="color:#64748b; font-size:13px;">Selecciona un banco o método arriba para visualizar su logotipo oficial.</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="boton boton-success" style="width: 100%; font-size: 17px; padding: 15px;">
+                    ✅ Confirmar y Procesar Compra
+                </button>
+            </form>
+
+            <!-- MENSAJE DINÁMICO DE CONFIRMACIÓN -->
+            <div id="mensajeCompra"></div>
+        </div>
+
+        <!-- RESUMEN LATERAL DEL PEDIDO CON 7% ITBMS -->
+        <aside class="checkout-sidebar">
+            <h3>Resumen del Pedido</h3>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Artículos en tu carrito:</p>
+            
+            <div class="checkout-items-preview" id="checkoutItemsPreview">
+                <!-- Generado dinámicamente con JS -->
+            </div>
+
+            <div class="resumen-linea">
+                <span>Subtotal:</span>
+                <strong id="checkoutSubtotal">$0.00</strong>
+            </div>
+            <div class="resumen-linea">
+                <span>ITBMS (7%):</span>
+                <strong id="checkoutItbms">$0.00</strong>
+            </div>
+            <div class="resumen-linea">
+                <span>Costo de envío:</span>
+                <span style="color: var(--success); font-weight: 700;">Gratis</span>
+            </div>
+            <div class="resumen-linea total">
+                <span>Total a pagar:</span>
+                <span id="checkoutTotal">$0.00</span>
+            </div>
+
+            <div style="margin-top: 25px; padding: 15px; background-color: #eff6ff; border-radius: var(--radius-sm); border-left: 4px solid var(--accent); font-size: 13px; color: #1e3a8a;">
+                <strong>💡 Nota del Proyecto:</strong>
+                <p style="margin-top: 4px;">Incluye cálculo automático del 7% de ITBMS de Panamá. Atención al cliente: <strong>6548-2658</strong>.</p>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<!-- PIE DE PÁGINA INSTITUCIONAL -->
+<footer>
+    <div class="footer-contenedor">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>CRHS Technology</h3>
+                <p>Tienda virtual especializada en soluciones informáticas, cómputo, telefonía móvil y accesorios gamer en Panamá.</p>
+                <p class="footer-telefono">📞 Teléfono / WhatsApp: <a href="tel:+50765482658"><strong>6548-2658</strong></a></p>
+                <p class="footer-telefono">☎ Teléfono: <strong>256-456</strong></p>
+                <p class="footer-telefono">📍 Ubicación: <strong>Vista Alegre, Westland Mall, Pasillo 6</strong></p>
+                <div class="footer-metodos-pago">
+                    <span class="pago-logo-pill" title="Yappy">
+                        <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="11" fill="#0055a5"/><circle cx="12" cy="12" r="6" fill="#ff7a00"/><path d="M9 9 L12 13 L15 9 M12 13 L12 17" stroke="#fff" stroke-width="2" fill="none"/></svg>
+                        Yappy
+                    </span>
+                    <span class="pago-logo-pill" title="Banco General">
+                        <svg viewBox="0 0 24 24" width="18" height="18"><rect width="24" height="24" rx="5" fill="#004b93"/><rect x="4" y="4" width="16" height="16" rx="3" fill="#ff7a00"/><text x="12" y="16" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="9" fill="#fff">BG</text></svg>
+                        Banco General
+                    </span>
+                    <span class="pago-logo-pill" title="Banistmo">
+                        <svg viewBox="0 0 24 24" width="18" height="18"><rect width="24" height="24" rx="5" fill="#c8102e"/><circle cx="12" cy="12" r="7" fill="#ffd100"/><path d="M8 14 Q12 7 16 14" stroke="#c8102e" stroke-width="2" fill="none"/></svg>
+                        Banistmo
+                    </span>
+                    <span class="pago-logo-pill" title="BAC Credomatic">
+                        <svg viewBox="0 0 24 24" width="18" height="18"><rect width="24" height="24" rx="5" fill="#b91c1c"/><polygon points="12,5 19,18 5,18" fill="#ffffff"/></svg>
+                        BAC
+                    </span>
+                    <span class="pago-logo-pill" title="Visa">
+                        <svg viewBox="0 0 36 18" width="28" height="15"><rect width="36" height="18" rx="3" fill="#1a1f71"/><rect y="14" width="36" height="4" fill="#f7b600"/><text x="18" y="12" text-anchor="middle" font-family="sans-serif" font-style="italic" font-weight="900" font-size="10" fill="#fff">VISA</text></svg>
+                    </span>
+                    <span class="pago-logo-pill" title="Mastercard">
+                        <svg viewBox="0 0 28 18" width="24" height="15"><circle cx="10" cy="9" r="7" fill="#eb001b"/><circle cx="18" cy="9" r="7" fill="#f79e1b" fill-opacity="0.88"/></svg>
+                        Mastercard
+                    </span>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Categorías</h3>
+                <ul>
+                    <li><a href="productos.html?cat=computadores">Computadores</a></li>
+                    <li><a href="productos.html?cat=celulares">Celulares</a></li>
+                    <li><a href="productos.html?cat=audio-video">Audio y video</a></li>
+                    <li><a href="productos.html?cat=impresion-redes">Impresión y redes</a></li>
+                    <li><a href="productos.html?cat=accesorios">Accesorios</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Navegación</h3>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="productos.html">Catálogo Completo</a></li>
+                    <li><a href="favoritos.html">Mis Favoritos ❤️</a></li>
+                    <li><a href="carrito.html">Mi Carrito de Compras</a></li>
+                    <li><a href="contacto.html">Formulario y Checkout</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Proyecto Académico</h3>
+                <div class="badge-estudiante">
+                    <p><strong>Estudiante:</strong> Carolyn Herrera</p>
+                    <p><strong>Universidad:</strong> Universidad de Panamá</p>
+                    <p><strong>Facultad:</strong> Facultad de Informática</p>
+                    <p><strong>Curso:</strong> Programación para Web</p>
+                    <p><strong>Docente:</strong> Magíster Alma V. Bosquez</p>
+                    <p><strong>Período:</strong> Semestral II Semestre 2026</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-creditos">
+            <p>&copy; 2026 <strong>CRHS Technology</strong> | Tel: <strong>6548-2658</strong> | Desarrollado por <strong>Carolyn Herrera</strong> - <strong>Universidad de Panamá</strong>. Proyecto Académico de Programación Web.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/funciones.js"></script>
+</body>
+</html>

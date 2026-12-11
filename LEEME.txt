@@ -1,0 +1,43 @@
+CRHS TECHNOLOGY — TIENDA VIRTUAL
+=================================
+
+ESTRUCTURA
+- index.html       Página de inicio y acceso de demostración.
+- productos.html   Catálogo, buscador, categorías y subcategorías.
+- carrito.html     Carrito, cantidades, subtotal, ITBMS y total.
+- favoritos.html   Lista de productos favoritos.
+- contacto.html    Formulario de cliente, entrega, pago simulado y confirmación.
+- css/estilos.css  Diseño visual y adaptación a pantallas.
+- js/funciones.js  Catálogo, filtros, carrito, administración y checkout.
+- imagenes/        Logotipo, fondos e imágenes de productos.
+
+CÓMO ABRIR EN VISUAL STUDIO CODE
+1. Descomprime el ZIP completo.
+2. Abre Visual Studio Code.
+3. Selecciona Archivo > Abrir carpeta y elige Tienda_Virtual.
+4. Abre index.html con Live Server (recomendado) o directamente en el navegador.
+5. En la pantalla de acceso, selecciona Cliente o Admin e ingresa cualquier usuario
+   y contraseña para la demostración académica.
+
+FUNCIONES PARA PROBAR
+- Catálogo: buscar por nombre, marca o categoría; filtrar por categoría/subcategoría.
+- Acordeón: usar la flecha de cada categoría para abrir/cerrar sus subcategorías.
+- Cliente: agregar artículos al carrito, modificar cantidades y eliminarlos.
+- Favoritos: guardar y retirar productos de favoritos.
+- Administrador: iniciar con el rol Admin; agregar, editar y eliminar productos.
+- Compra: completar datos del cliente, elegir entrega y método de pago simulado,
+  revisar subtotal, ITBMS (7%), total y generar confirmación del pedido.
+
+REQUISITOS ACADÉMICOS CUBIERTOS
+- Marca comercial CRHS Technology y logotipo.
+- Cinco categorías principales y 50 productos iniciales con precios (10 por categoría).
+- Navegación, menú adaptable, imágenes, buscador y filtros.
+- Separación de HTML, CSS, JavaScript e imágenes.
+- Operaciones de administración de productos y cálculo del carrito.
+- Formulario de cliente, entrega, pago de demostración y confirmación.
+- Reglas CSS responsive para computadoras, tabletas y celulares.
+
+NOTA IMPORTANTE
+Este proyecto es una demostración académica local. Los métodos de pago son simulados:
+no se procesan tarjetas, transferencias ni pagos reales. Los datos del catálogo,
+sesión, carrito y favoritos se conservan en el almacenamiento local del navegador.
